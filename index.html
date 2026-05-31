@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Childhood Memories</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#e8f5e9;color:#222}
+header{background:#4caf50;color:white;padding:15px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#c8e6c9}
+nav button{padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+.page{display:none;padding:25px;max-width:1000px;margin:auto}
+.active{display:block}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.quiz-question{margin-bottom:15px}
+.result{font-size:24px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>Sweet Childhood Memories</h1>
+<p>Interactive Recount Text Learning Media</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('objectives')">Objectives</button>
+<button onclick="showPage('materials')">Materials</button>
+<button onclick="showPage('reading')">Reading</button>
+<button onclick="showPage('quiz')">Quiz</button>
+<button onclick="showPage('credits')">Credits</button>
+<button onclick="showPage('references')">References</button>
+</nav>
+
+<div id="home" class="page active">
+<div class="card">
+<h2>Hello, Friends!</h2>
+<h3>How are you today?</h3>
+<ul>
+<li>😊 Excited</li>
+<li>😬 Nervous</li>
+<li>😔 Gloomy</li>
+</ul>
+<p>Welcome to our interactive lesson about Recount Text and Childhood Memories.</p>
+</div>
+</div>
+
+<div id="objectives" class="page">
+<div class="card">
+<h2>Learning Objectives</h2>
+<ol>
+<li>Identify the social function, generic structure, and language features of recount text.</li>
+<li>Understand information from recount texts about childhood memories.</li>
+<li>Analyze main ideas and specific information from recount texts.</li>
+</ol>
+</div>
+</div>
+
+<div id="materials" class="page">
+<div class="card">
+<h2>Definition of Recount Text</h2>
+<p>A recount text retells past experiences or events.</p>
+
+<h2>Purpose</h2>
+<p>To inform or entertain readers by narrating events in chronological order.</p>
+
+<h2>Generic Structure</h2>
+<ul>
+<li>Orientation</li>
+<li>Events</li>
+<li>Reorientation</li>
+</ul>
+
+<h2>Language Features</h2>
+<ul>
+<li>Past Tense</li>
+<li>Time Connectives</li>
+<li>Specific Participants</li>
+<li>Action Verbs</li>
+</ul>
+</div>
+</div>
+
+<div id="reading" class="page">
+<div class="card">
+<h2>My Childhood Memory</h2>
+<p>When I was in elementary school, I had a very unforgettable experience with my best friends. It happened during the school holiday when I was about ten years old...</p>
+
+<h2>A Parade in My Hometown</h2>
+<p>When I was a child, I always waited for Independence Day. My father used to ask me to watch a parade together...</p>
+</div>
+</div>
+
+<div id="quiz" class="page">
+<div class="card">
+<h2>Quiz Time</h2>
+
+<div class="quiz-question">
+<p>1. What is the purpose of a recount text?</p>
+<label><input type="radio" name="q1" value="1"> To retell past events</label><br>
+<label><input type="radio" name="q1" value="0"> To describe animals</label>
+</div>
+
+<div class="quiz-question">
+<p>2. Which structure comes first?</p>
+<label><input type="radio" name="q2" value="1"> Orientation</label><br>
+<label><input type="radio" name="q2" value="0"> Reorientation</label>
+</div>
+
+<div class="quiz-question">
+<p>3. Recount texts commonly use...</p>
+<label><input type="radio" name="q3" value="1"> Past Tense</label><br>
+<label><input type="radio" name="q3" value="0"> Future Tense</label>
+</div>
+
+<button onclick="checkQuiz()">Submit Quiz</button>
+<p id="score" class="result"></p>
+</div>
+</div>
+
+<div id="credits" class="page">
+<div class="card">
+<h2>Credits</h2>
+<ul>
+<li>Putri Aulia Febriyani Sadat</li>
+<li>Kharisma Nur Fadhilah</li>
+<li>Farisa Putri Rahmania</li>
+<li>Nabila Alfin Najwa</li>
+</ul>
+</div>
+</div>
+
+<div id="references" class="page">
+<div class="card">
+<h2>References</h2>
+<p>English for Nusantara Grade VIII (2022)</p>
+<p>English Academy – Recount Text</p>
+<p>Ruangguru – Recount Text</p>
+</div>
+</div>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function checkQuiz(){
+ let score=0;
+ document.querySelectorAll('input[type=radio]:checked').forEach(x=>score+=Number(x.value));
+ document.getElementById('score').innerText="Your Score: "+score+"/3";
+}
+</script>
+</body>
+</html>
